@@ -7,7 +7,7 @@ import torch.nn as nn
 import joblib
 import os
 
-from gensim.models import Word2Vec
+from gensim.models import KeyedVectors
 
 # --------------------------------------------------
 # PAGE CONFIGURATION
@@ -63,7 +63,7 @@ def load_models():
     checkpoint = torch.load(
         os.path.join(MODEL_DIR, "emotion_model.pth"),
         map_location="cpu",
-        weights_only=False
+        weights_only=True
     )
 
     model.load_state_dict(checkpoint["model_state_dict"])
@@ -77,8 +77,8 @@ def load_models():
         os.path.join(MODEL_DIR, "label_encoder.pkl")
     )
 
-    word2vec = Word2Vec.load(
-        os.path.join(MODEL_DIR, "urdu_word2vec.model")
+    word2vec = KeyedVectors.load(
+        os.path.join(MODEL_DIR, "urdu_word_vectors.kv")
     )
 
     return model, scaler, label_encoder, word2vec
@@ -93,9 +93,9 @@ def generate_embedding(text, word2vec):
     tokens = str(text).split()
 
     vectors = [
-        word2vec.wv[token]
+        word2vec[token]
         for token in tokens
-        if token in word2vec.wv
+        if token in word2vec
     ]
 
     if len(vectors) == 0:

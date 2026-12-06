@@ -4,5 +4,5 @@ numpy==1.26.4
 scipy==1.12.0
 torch
 joblib
-gensim==4.3.3
+gensim==4.4.0
 scikit-learn
